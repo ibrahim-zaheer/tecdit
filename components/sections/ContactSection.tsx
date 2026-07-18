@@ -36,6 +36,7 @@ export default function ContactSection() {
   const [formErrors, setFormErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -85,26 +86,44 @@ export default function ContactSection() {
     return isValid;
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
 
     setIsSubmitting(true);
-    
-    // Simulate API request to backend/email router
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-      // Reset form
-      setFormValues({
-        name: "",
-        businessName: "",
-        email: "",
-        phone: "",
-        helpType: "",
-        message: "",
+    setSubmitError(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formValues),
       });
-    }, 1500);
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setIsSubmitted(true);
+        // Reset form
+        setFormValues({
+          name: "",
+          businessName: "",
+          email: "",
+          phone: "",
+          helpType: "",
+          message: "",
+        });
+      } else {
+        setSubmitError(data.message || "Failed to submit quote request. Please try again.");
+      }
+    } catch (err) {
+      console.error("Form submit error:", err);
+      setSubmitError("A connection error occurred. Please check your internet connection.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // ----------------------------------------------------
@@ -434,6 +453,13 @@ export default function ContactSection() {
                     disabled={isSubmitting}
                   />
                 </div>
+
+                {submitError && (
+                  <div className="p-3.5 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-200/50 dark:border-red-900/30 text-red-600 dark:text-red-400 text-xs font-sans flex items-start gap-2 mb-2 animate-fade-in">
+                    <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
 
                 <Button
                   type="submit"

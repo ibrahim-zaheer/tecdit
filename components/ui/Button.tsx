@@ -18,7 +18,7 @@ export default function Button(props: ButtonProps | AnchorProps) {
 
   const variants = {
     primary: "bg-teal-600 text-white hover:bg-teal-700 dark:bg-teal-600 dark:hover:bg-teal-700 shadow-sm shadow-teal-900/10 hover:shadow-teal-900/20",
-    secondary: "border border-slate-300 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900 bg-transparent",
+    secondary: "bg-slate-100 text-slate-800 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 border-0 shadow-sm",
     link: "text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300 underline-offset-4 hover:underline p-0 bg-transparent rounded-none",
   };
 

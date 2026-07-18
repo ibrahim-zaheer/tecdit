@@ -1,6 +1,7 @@
 import Header from "../components/sections/Header";
 import Hero from "../components/sections/Hero";
 import Problem from "../components/sections/Problem";
+import DesignScience from "../components/sections/DesignScience";
 import Services from "../components/sections/Services";
 import Process from "../components/sections/Process";
 import PortfolioSection from "../components/sections/PortfolioSection";
@@ -24,32 +25,35 @@ export default function Home() {
         {/* 3. Problem/Agitation Section (Empathetic pain point analysis) */}
         <Problem />
 
-        {/* 4. Services Section (Cards describing solutions, mid-page CTA banner) */}
+        {/* 4. Design Science Section (Our core authority conversion principles) */}
+        <DesignScience />
+
+        {/* 5. Services Section (Cards describing solutions, mid-page CTA banner) */}
         <Services />
 
-        {/* 5. Process/How It Works Section (Horizontal/vertical timeline) */}
+        {/* 6. Process/How It Works Section (Horizontal/vertical timeline) */}
         <Process />
 
-        {/* 6. Portfolio/Case Studies Section (Filters, Case study cards, Redesign slider, Details Modals) */}
+        {/* 7. Portfolio/Case Studies Section (Filters, Case study cards, Redesign slider, Details Modals) */}
         <PortfolioSection />
 
-        {/* 7. Why Choose Us Section (Key trust points grid) */}
+        {/* 8. Why Choose Us Section (Key trust points grid) */}
         <WhyChooseUs />
 
-        {/* 8. Testimonials Section (Grid of formatted customer quotes) */}
+        {/* 9. Testimonials Section (Grid of formatted customer quotes) */}
         <TestimonialsSection />
 
-        {/* 9. FAQ Section (Accordion of typical queries) */}
+        {/* 10. FAQ Section (Accordion of typical queries) */}
         <FaqSection />
 
-        {/* 10. Final CTA Section (Dual CTA pre-footer callout) */}
+        {/* 11. Final CTA Section (Dual CTA pre-footer callout) */}
         <FinalCta />
 
-        {/* 11. Contact Page/Section (Calendly simulated booking, validated lead quote form) */}
+        {/* 12. Contact Page/Section (Calendly simulated booking, validated lead quote form) */}
         <ContactSection />
       </main>
 
-      {/* 12. Footer (Copyright tags, navigation, contact data) */}
+      {/* 13. Footer (Copyright tags, navigation, contact data) */}
       <Footer />
     </>
   );

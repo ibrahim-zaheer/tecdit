@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, Phone, MapPin, Globe } from "lucide-react";
 
 export default function Footer() {
@@ -27,9 +28,13 @@ export default function Footer() {
               className="flex items-center gap-2 mb-4 focus-visible:outline-none"
               aria-label="TECDIT Home"
             >
-              <div className="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center text-white font-heading font-black text-lg tracking-tight">
-                T
-              </div>
+              <Image
+                src="/logo.jpeg"
+                alt="TECDIT Logo"
+                width={32}
+                height={32}
+                className="rounded-lg object-contain bg-white border border-slate-800"
+              />
               <span className="font-heading font-extrabold text-lg tracking-tight text-white">
                 TECDIT<span className="text-teal-600">.</span>
               </span>

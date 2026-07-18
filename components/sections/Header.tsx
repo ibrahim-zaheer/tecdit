@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, ArrowRight } from "lucide-react";
 import Button from "../ui/Button";
 import ThemeToggle from "../ui/ThemeToggle";
@@ -57,9 +58,13 @@ export default function Header() {
               className="flex items-center gap-2 group focus-visible:outline-none"
               aria-label="TECDIT Home"
             >
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-teal-600 to-teal-500 flex items-center justify-center text-white font-heading font-black text-xl tracking-tight shadow-md shadow-teal-500/10 group-hover:from-teal-700 group-hover:to-teal-600 transition-colors">
-                T
-              </div>
+              <Image
+                src="/logo.jpeg"
+                alt="TECDIT Logo"
+                width={36}
+                height={36}
+                className="rounded-lg object-contain bg-white border border-slate-200 dark:border-slate-800"
+              />
               <span className="font-heading font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
                 TECDIT<span className="text-teal-600">.</span>
               </span>
