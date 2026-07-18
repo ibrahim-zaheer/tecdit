@@ -93,13 +93,40 @@ export default function ContactSection() {
     setIsSubmitting(true);
     setSubmitError(null);
 
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    if (!accessKey) {
+      setSubmitError("API Configuration error: Web3Forms access key is missing. Please restart your dev server ('npm run dev') to load environment variables.");
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
-        body: JSON.stringify(formValues),
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: formValues.name,
+          email: formValues.email,
+          phone: formValues.phone,
+          subject: `New TECDIT Lead: ${formValues.name} (${formValues.businessName || "No Business"})`,
+          from_name: "TECDIT Contact Form",
+          message: `
+Contact Lead Form Details:
+----------------------------------------
+Name: ${formValues.name}
+Business: ${formValues.businessName || "Not provided"}
+Email: ${formValues.email}
+Phone: ${formValues.phone}
+Service Needed: ${formValues.helpType}
+
+Message:
+${formValues.message || "No custom message provided."}
+          `,
+        }),
       });
 
       const data = await response.json();
@@ -154,7 +181,7 @@ export default function ContactSection() {
   return (
     <section id="contact" className="py-20 md:py-28 bg-white dark:bg-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight mb-4">
@@ -166,7 +193,7 @@ export default function ContactSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
-          
+
           {/* LEFT COLUMN: Calendar Scheduler Embed Placeholder */}
           <div className="lg:col-span-6 flex flex-col justify-between p-6 sm:p-8 bg-slate-50 dark:bg-slate-900/40 rounded-3xl border border-slate-200/50 dark:border-slate-800/80 shadow-sm relative">
             <div>
@@ -201,7 +228,7 @@ export default function ContactSection() {
                   <div className="mb-4 text-[9px] font-sans font-bold text-teal-700 bg-teal-50 dark:text-teal-400 dark:bg-teal-950/50 px-2 py-0.5 rounded w-max">
                     ⚙️ Mock Scheduler Simulator (Calendly Ready)
                   </div>
-                  
+
                   {/* Select Day */}
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-350 mb-2 font-heading">
                     1. Select Date
@@ -212,11 +239,10 @@ export default function ContactSection() {
                         key={i}
                         type="button"
                         onClick={() => { setSelectedDay(i); setSelectedTime(null); }}
-                        className={`p-2 rounded-lg text-center border cursor-pointer text-xs font-sans font-medium transition-colors ${
-                          selectedDay === i
+                        className={`p-2 rounded-lg text-center border cursor-pointer text-xs font-sans font-medium transition-colors ${selectedDay === i
                             ? "bg-teal-600 border-teal-600 text-white font-bold"
                             : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 dark:bg-slate-800 dark:border-slate-750 dark:text-slate-300 dark:hover:bg-slate-750"
-                        }`}
+                          }`}
                       >
                         <span className="block text-[10px] opacity-75">{day.dayName}</span>
                         <span className="block mt-0.5">{day.dateString.split(", ")[1]}</span>
@@ -234,11 +260,10 @@ export default function ContactSection() {
                         key={time}
                         type="button"
                         onClick={() => setSelectedTime(time)}
-                        className={`p-2.5 rounded-lg border text-center cursor-pointer text-xs font-sans transition-colors ${
-                          selectedTime === time
+                        className={`p-2.5 rounded-lg border text-center cursor-pointer text-xs font-sans transition-colors ${selectedTime === time
                             ? "border-teal-600 bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-400 font-bold"
                             : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50 dark:bg-slate-900 dark:border-slate-850 dark:text-slate-300 dark:hover:bg-slate-850"
-                        }`}
+                          }`}
                       >
                         <span className="flex items-center justify-center gap-1.5">
                           <Clock className="w-3.5 h-3.5 opacity-60" />
@@ -324,9 +349,8 @@ export default function ContactSection() {
                     name="name"
                     value={formValues.name}
                     onChange={handleInputChange}
-                    className={`w-full p-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border rounded-lg focus:outline-none focus:ring-1 focus:ring-teal-600 ${
-                      formErrors.name ? "border-red-500 bg-red-50/20" : "border-slate-250 dark:border-slate-800"
-                    }`}
+                    className={`w-full p-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border rounded-lg focus:outline-none focus:ring-1 focus:ring-teal-600 ${formErrors.name ? "border-red-500 bg-red-50/20" : "border-slate-250 dark:border-slate-800"
+                      }`}
                     placeholder="John Doe"
                     disabled={isSubmitting}
                   />
@@ -367,9 +391,8 @@ export default function ContactSection() {
                       name="email"
                       value={formValues.email}
                       onChange={handleInputChange}
-                      className={`w-full p-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border rounded-lg focus:outline-none focus:ring-1 focus:ring-teal-600 ${
-                        formErrors.email ? "border-red-500 bg-red-50/20" : "border-slate-250 dark:border-slate-800"
-                      }`}
+                      className={`w-full p-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border rounded-lg focus:outline-none focus:ring-1 focus:ring-teal-600 ${formErrors.email ? "border-red-500 bg-red-50/20" : "border-slate-250 dark:border-slate-800"
+                        }`}
                       placeholder="name@business.com"
                       disabled={isSubmitting}
                     />
@@ -392,9 +415,8 @@ export default function ContactSection() {
                       name="phone"
                       value={formValues.phone}
                       onChange={handleInputChange}
-                      className={`w-full p-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border rounded-lg focus:outline-none focus:ring-1 focus:ring-teal-600 ${
-                        formErrors.phone ? "border-red-500 bg-red-50/20" : "border-slate-250 dark:border-slate-800"
-                      }`}
+                      className={`w-full p-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border rounded-lg focus:outline-none focus:ring-1 focus:ring-teal-600 ${formErrors.phone ? "border-red-500 bg-red-50/20" : "border-slate-250 dark:border-slate-800"
+                        }`}
                       placeholder="(123) 456-7890"
                       disabled={isSubmitting}
                     />
@@ -417,9 +439,8 @@ export default function ContactSection() {
                     name="helpType"
                     value={formValues.helpType}
                     onChange={handleInputChange}
-                    className={`w-full p-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border rounded-lg focus:outline-none focus:ring-1 focus:ring-teal-600 ${
-                      formErrors.helpType ? "border-red-500 bg-red-50/20" : "border-slate-250 dark:border-slate-800"
-                    }`}
+                    className={`w-full p-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border rounded-lg focus:outline-none focus:ring-1 focus:ring-teal-600 ${formErrors.helpType ? "border-red-500 bg-red-50/20" : "border-slate-250 dark:border-slate-800"
+                      }`}
                     disabled={isSubmitting}
                   >
                     <option value="">-- Select Service Option --</option>
